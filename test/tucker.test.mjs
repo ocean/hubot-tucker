@@ -15,9 +15,9 @@ class TestAdapter extends Adapter {
 }
 
 // Load the plugin the way Hubot does, say something, and return the replies.
-async function say(text, scripts) {
+async function say(text, scripts, { name = 'hubot', alias = false } = {}) {
   const adapter = new TestAdapter();
-  const robot = new Robot(adapter, false, 'hubot');
+  const robot = new Robot(adapter, false, name, alias);
   adapter.robot = robot;
   robot.Response = class extends robot.Response {
     random() {
@@ -51,7 +51,7 @@ describe('hubot-tucker', () => {
   });
 
   describe('mentions', () => {
-    for (const text of ['who is this tucker guy?', 'who is this Malcolm guy?', 'ask malc', "that's Malcolm's desk", 'Malcolm Tucker!']) {
+    for (const text of ['who is this tucker guy?', 'who is this Malcolm guy?', 'ask malc', "that's Malcolm's desk", 'Malcolm Tucker!', 'hubot who is tucker', 'hubot tucker', 'does hubot like Malcolm Tucker?']) {
       it(`replies once to "${text}"`, async () => {
         assert.deepEqual(await say(text), [`"${QUOTE}"`]);
       });
@@ -62,6 +62,16 @@ describe('hubot-tucker', () => {
         assert.deepEqual(await say(text), []);
       });
     }
+  });
+
+  describe('bot names', () => {
+    it('replies once when addressed by alias', async () => {
+      assert.deepEqual(await say('/tucker Alan', undefined, { alias: '/' }), [`I heard Malcolm talking to Alan, he said "${QUOTE}"`]);
+    });
+
+    it('does not react to its own name when the bot is called Tucker', async () => {
+      assert.deepEqual(await say('tucker help', undefined, { name: 'Tucker' }), []);
+    });
   });
 
   describe('configuration', () => {

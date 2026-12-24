@@ -86,7 +86,11 @@ const isEnabled = (name) => {
 
 module.exports = function(robot) {
   if (!isEnabled('HUBOT_TUCKER_OFF')) {
+    // Messages already answered by the "tucker <person>" command.
+    const answered = new WeakSet();
+
     robot.respond(/tucker (.+)/i, function(res) {
+      answered.add(res.message);
       let quote;
       const person = res.match[1];
       if (person === "me") {
@@ -101,9 +105,9 @@ module.exports = function(robot) {
     });
 
     robot.hear(/tucker/i, function(res) {
-      const message = res.message.text;
-      const re = new RegExp(robot.name, 'i');
-      if (message.search(re) === -1) {
+      // Ignore the bot's own name, in case the bot itself is called Tucker.
+      const text = res.message.text.toLowerCase().split(robot.name.toLowerCase()).join(' ');
+      if (!answered.has(res.message) && text.includes('tucker')) {
         const quote = res.random(allQuotes);
         if (isEnabled('HUBOT_TUCKER_BYLINE')) {
           return res.send(`\"${quote}\" -- Malcolm Tucker`);
