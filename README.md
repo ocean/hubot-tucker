@@ -1,6 +1,6 @@
 # Hubot Tucker
 
-![Test status](https://github.com/ocean/hubot-tucker/actions/workflows/test.yml/badge.svg) [![Coverage Status](https://img.shields.io/coveralls/ocean/hubot-tucker/master.svg?style=flat-square)](https://coveralls.io/github/ocean/hubot-tucker?branch=master) [![npm version](https://img.shields.io/npm/v/hubot-tucker.svg?style=flat-square)](https://www.npmjs.com/package/hubot-tucker) [![npm downloads](https://img.shields.io/npm/dt/hubot-tucker.svg?style=flat-square&label=total%20downloads)](https://www.npmjs.com/package/hubot-tucker) [![npm recent downloads](https://img.shields.io/npm/dm/hubot-tucker.svg?style=flat-square&label=recent%20downloads)](https://www.npmjs.com/package/hubot-tucker)
+![Test status](https://github.com/ocean/hubot-tucker/actions/workflows/test.yml/badge.svg) [![npm version](https://img.shields.io/npm/v/hubot-tucker.svg?style=flat-square)](https://www.npmjs.com/package/hubot-tucker) [![npm downloads](https://img.shields.io/npm/dt/hubot-tucker.svg?style=flat-square&label=total%20downloads)](https://www.npmjs.com/package/hubot-tucker) [![npm recent downloads](https://img.shields.io/npm/dm/hubot-tucker.svg?style=flat-square&label=recent%20downloads)](https://www.npmjs.com/package/hubot-tucker)
 
 [Malcolm Tucker](https://en.wikipedia.org/wiki/Malcolm_Tucker) quote provider for [Hubot](https://hubot.github.com) created by [@ocean][1].
 
@@ -12,41 +12,46 @@ I wouldn't have thought you'd be here if you don't know who Malcolm Tucker is, b
 
 ## Installation
 
-1. Add **hubot-tucker** to your `package.json` file:
+1. In your Hubot's directory, run:
 
-  ```json
-
-  "dependencies": {
-    "...": "*",
-    "hubot": "*",
-    "hubot-tucker": "*",
-    "...": "*",
-  }
-
-  ```
+   ```sh
+   npm install hubot-tucker
+   ```
 
 2. Add **hubot-tucker** to your `external-scripts.json`:
 
-  ```json
-  ["hubot-tucker"]
-  ```
+   ```json
+   ["hubot-tucker"]
+   ```
 
-3. Run `npm install`
+3. Restart your Hubot.
 
 ## Usage
 
 Your Hubot will now respond with a highly inappropriate, uniquely-Malcolm Tuckeresque insult whenever addressed with the right phrases:
 
 - "Hubot tucker &lt;name or me&gt;" - abuse &lt;name&gt; or be the target of some hopefully uplifting abuse yourself
-- "Tucker", Malcolm" or "Malc" words mentioned - general abuse is hurled at the chat room (case insensitive, and literally insensitive).
+- "Tucker", "Malcolm" or "Malc" words mentioned - general abuse is hurled at the chat room (case insensitive, and literally insensitive).
 
 ### Configuration variables
+
+Each of these is off if it is unset, empty, `false`, `0`, `no` or `off`.
 
 - `HUBOT_TUCKER_OFF` - if you need to quickly and simply switch Malcolm off completely, set this to `true` or `1` and this Hubot script will only judge you silently, instead of loudly in public.
 
 - `HUBOT_LESS_MALCOLM` - if you wish Hubot to not respond with a quote when the name "Malc" or "Malcolm" is mentioned (say because you have someone in your team called Malcolm, or because [your country gets a new Prime Minister][5] and your colleagues chat about politics a lot ;-) then set `HUBOT_LESS_MALCOLM` to `true` or `1` and Hubot will ignore these words.
 
 - `HUBOT_TUCKER_BYLINE` - if some members of your chat room are perplexed about the abuse Hubot is hurling and who this Malcolm person is, set this to `true` or `1` and Hubot will sign each pithy general abuse epithet with a byline, "`-- Malcolm Tucker`".
+
+## Development
+
+Requires Node.js 22 or later.
+
+```sh
+npm install
+npm test
+npm run coverage
+```
 
 ## Credits
 

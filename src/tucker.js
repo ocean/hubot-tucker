@@ -5,7 +5,7 @@
 //   None
 //
 // Configuration:
-//   HUBOT_TUCKER_OFF - quick switch to turn Malcolm off completely, if set to true
+//   HUBOT_TUCKER_OFF - quick switch to turn Malcolm off completely, if set to true or 1
 //   HUBOT_LESS_MALCOLM - if set to true or 1, Hubot will skip mentions of "Malcolm" or "Malc"
 //   HUBOT_TUCKER_BYLINE - if set to true or 1, Hubot will add a byline to the end of quotes
 //
@@ -78,8 +78,14 @@ const restOfQuotes = [
 
 const allQuotes = secondPerson.concat(thirdPerson, restOfQuotes);
 
+// Treat unset, empty, "false", "0", "no" and "off" as disabled, anything else as enabled.
+const isEnabled = (name) => {
+  const value = (process.env[name] || '').trim().toLowerCase();
+  return !['', 'false', '0', 'no', 'off'].includes(value);
+};
+
 module.exports = function(robot) {
-  if (!process.env.HUBOT_TUCKER_OFF) {
+  if (!isEnabled('HUBOT_TUCKER_OFF')) {
     robot.respond(/tucker (.+)/i, function(res) {
       let quote;
       const person = res.match[1];
@@ -99,7 +105,7 @@ module.exports = function(robot) {
       const re = new RegExp(robot.name, 'i');
       if (message.search(re) === -1) {
         const quote = res.random(allQuotes);
-        if (process.env.HUBOT_TUCKER_BYLINE) {
+        if (isEnabled('HUBOT_TUCKER_BYLINE')) {
           return res.send(`\"${quote}\" -- Malcolm Tucker`);
         } else {
           return res.send(`\"${quote}\"`);
@@ -107,12 +113,12 @@ module.exports = function(robot) {
       }
     });
 
-    if (!process.env.HUBOT_LESS_MALCOLM) {
-      return robot.hear(/malc(\s*|olm)/i, function(res) {
+    if (!isEnabled('HUBOT_LESS_MALCOLM')) {
+      return robot.hear(/\bmalc(olm)?\b/i, function(res) {
         const message = res.message.text;
         if ((message.search(/tucker/i) === -1) && (message.search(/Malcolm was talking/i) === -1) && (message.search(/heard Malcolm talking/i) === -1)) {
           const quote = res.random(allQuotes);
-          if (process.env.HUBOT_TUCKER_BYLINE) {
+          if (isEnabled('HUBOT_TUCKER_BYLINE')) {
             return res.send(`\"${quote}\" -- Malcolm Tucker`);
           } else {
             return res.send(`\"${quote}\"`);
